@@ -48,7 +48,6 @@ def run_job(
     job: dict[str, Any],
     on_metric: Callable[[dict[str, Any]], None] | None = None,
     check_status: Callable[[], str] | None = None,
-    on_dataset: Callable[[dict[str, Any]], None] | None = None,
     on_artifact: Callable[[dict[str, Any]], None] | None = None,
 ) -> tuple[int, str]:
     """Run one job's trainer, monitoring cancellation and ownership"""
@@ -135,18 +134,7 @@ def run_job(
 
                 event_type = event.get("event", "metric")
 
-                if event_type == "dataset":
-                    dataset = event.get("dataset")
-
-                    if not isinstance(dataset, dict):
-                        raise ValueError("invalid dataset event")
-
-                    if on_dataset is not None:
-                        on_dataset(dataset)
-                    else:
-                        print(event, flush=True)
-
-                elif event_type == "metric":
+                if event_type == "metric":
                     if on_metric is not None:
                         on_metric(event)
                     else:

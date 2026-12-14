@@ -543,42 +543,6 @@ def upsert_worker(
     ).fetchone()
 
 
-def mark_metrics_mlflow_synced(conn, metric_ids: list[int]):
-    if not metric_ids:
-        return
-
-    conn.execute(
-        """
-        UPDATE metrics
-        SET mlflow_synced_at = NOW()
-        WHERE metric_id = ANY(%s)
-          AND mlflow_synced_at IS NULL
-        """,
-        (metric_ids,),
-    )
-
-
-def list_pending_mlflow_metrics(conn, limit: int = 500):
-    return conn.execute(
-        """
-        SELECT
-            m.metric_id,
-            m.key,
-            m.step,
-            m.value,
-            (EXTRACT(EPOCH FROM m.ts) * 1000)::BIGINT AS timestamp,
-            j.mlflow_run_id
-        FROM metrics m
-        JOIN jobs j ON j.job_id = m.job_id
-        WHERE m.mlflow_synced_at IS NULL
-          AND j.mlflow_run_id IS NOT NULL
-        ORDER BY m.metric_id
-        LIMIT %s
-        """,
-        (limit,),
-    ).fetchall()
-
-
 def insert_job_dataset(conn, job_id: int, dataset: dict):
     row = conn.execute(
         """
@@ -630,48 +594,6 @@ def insert_job_dataset(conn, job_id: int, dataset: dict):
             dataset["context"],
         ),
     ).fetchone()
-
-
-def list_pending_mlflow_datasets(conn, limit: int = 100):
-    return conn.execute(
-        """
-        SELECT
-            d.dataset_id,
-            d.name,
-            d.digest,
-            d.source_type,
-            d.source,
-            d.dataset_schema,
-            d.dataset_profile,
-            d.context,
-            j.mlflow_run_id
-        FROM job_datasets d
-        JOIN jobs j ON j.job_id = d.job_id
-        WHERE d.mlflow_synced_at IS NULL
-          AND j.mlflow_run_id IS NOT NULL
-        ORDER BY d.dataset_id
-        LIMIT %s
-        """,
-        (limit,),
-    ).fetchall()
-
-
-def mark_job_datasets_mlflow_synced(
-    conn,
-    dataset_ids: list[int],
-):
-    if not dataset_ids:
-        return
-
-    conn.execute(
-        """
-        UPDATE job_datasets
-        SET mlflow_synced_at = NOW()
-        WHERE dataset_id = ANY(%s)
-          AND mlflow_synced_at IS NULL
-        """,
-        (dataset_ids,),
-    )
 
 
 def create_job_artifact(

@@ -73,71 +73,6 @@ def _owned_job(conn, worker_id: str, job_id: int):
     return job
 
 
-def _ensure_mlflow_run(conn, job: dict):
-    if job.get("mlflow_run_id"):
-        return job["mlflow_run_id"]
-
-    client = MLflowClient()
-
-    if not client.enabled:
-        return None
-
-    try:
-        experiment_id = client.get_or_create_experiment("Scribbles")
-
-        worker = workers_repo.get_worker(conn, job["worker_id"])
-
-        config = job.get("config") or {}
-        requirements = job.get("requirements") or {}
-
-        tags = {
-            "scribbles.job_id": job["job_id"],
-            "scribbles.job_type": config.get("type", "unknown"),
-            "scribbles.worker_id": job["worker_id"],
-            "scribbles.execution_target": job.get(
-                "execution_target",
-                "worker",
-            ),
-            "scribbles.attempt": job.get("attempt", 1),
-        }
-
-        if worker:
-            tags.update({
-                "scribbles.platform": worker["platform"],
-                "scribbles.architecture": worker["architecture"],
-                "scribbles.runtime": worker["runtime"],
-            })
-
-        if requirements.get("accelerator"):
-            tags["scribbles.accelerator"] = requirements["accelerator"]
-
-        run_id = client.create_run(
-            experiment_id=experiment_id,
-            run_name=f"job-{job['job_id']}-{config.get('type', 'unknown')}",
-            tags=tags,
-        )
-
-        saved = jobs_repo.save_mlflow_run_id(
-            conn,
-            job["job_id"],
-            run_id,
-        )
-
-        conn.commit()
-
-        return saved["mlflow_run_id"]
-
-    except Exception:
-        conn.rollback()
-
-        logger.exception(
-            "job %s: could not create MLflow run; job execution continues",
-            job["job_id"],
-        )
-
-        return None
-
-
 # ---------------------------------------------------------------------------
 # Worker registration and heartbeat
 # ---------------------------------------------------------------------------
@@ -226,11 +161,6 @@ def claim(
 
     if job is None:
         return Response(status_code=status.HTTP_204_NO_CONTENT)
-
-    run_id = _ensure_mlflow_run(conn, job)
-
-    if run_id:
-        job = jobs_repo.get_job(conn, job["job_id"])
 
     return job
 
@@ -337,33 +267,6 @@ def post_metrics(
         conn,
         job_id,
         [(point.key, point.step, point.value) for point in batch.metrics],
-    )
-
-    conn.commit()
-
-
-@router.post(
-    "/{worker_id}/jobs/{job_id}/datasets",
-    status_code=status.HTTP_204_NO_CONTENT,
-)
-def post_dataset(
-    worker_id: str,
-    job_id: int,
-    payload: DatasetReport,
-    conn=Depends(get_conn),
-):
-    job = _owned_job(conn, worker_id, job_id)
-
-    if job["job_status"] != "RUNNING":
-        raise HTTPException(
-            status_code=409,
-            detail="job is not running",
-        )
-
-    workers_repo.insert_job_dataset(
-        conn,
-        job_id,
-        payload.model_dump(by_alias=True),
     )
 
     conn.commit()

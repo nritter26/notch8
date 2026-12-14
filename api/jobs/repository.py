@@ -34,19 +34,6 @@ def get_job(conn, job_id: int):
     ).fetchone()
 
 
-def save_mlflow_run_id(conn, job_id: int, run_id: str):
-    return conn.execute(
-        """
-        UPDATE jobs
-        SET mlflow_run_id = COALESCE(mlflow_run_id, %s),
-            updated_at = NOW()
-        WHERE job_id = %s
-        RETURNING mlflow_run_id
-        """,
-        (run_id, job_id),
-    ).fetchone()
-
-
 def list_jobs(
     conn,
     status: str | None = None,
@@ -358,75 +345,3 @@ def list_metrics(
             "limit": limit,
         },
     ).fetchall()
-
-
-def list_pending_mlflow_status_jobs(conn, limit: int = 100):
-    return conn.execute(
-        """
-        SELECT
-            job_id,
-            mlflow_run_id,
-            job_status
-        FROM jobs
-        WHERE mlflow_run_id IS NOT NULL
-          AND mlflow_status_synced_at IS NULL
-          AND mlflow_params_synced_at IS NOT NULL
-          AND job_status IN ('SUCCEEDED', 'FAILED', 'CANCELLED')
-          AND NOT EXISTS (
-              SELECT 1
-              FROM metrics m
-              WHERE m.job_id = jobs.job_id
-                AND m.mlflow_synced_at IS NULL
-          )
-          AND NOT EXISTS (
-              SELECT 1
-              FROM job_datasets d
-              WHERE d.job_id = jobs.job_id
-                AND d.mlflow_synced_at IS NULL
-          )
-        ORDER BY updated_at
-        LIMIT %s
-        """,
-        (limit,),
-    ).fetchall()
-
-
-def mark_job_mlflow_status_synced(conn, job_id: int):
-    conn.execute(
-        """
-        UPDATE jobs
-        SET mlflow_status_synced_at = NOW()
-        WHERE job_id = %s
-          AND mlflow_status_synced_at IS NULL
-        """,
-        (job_id,),
-    )
-
-
-def list_pending_mlflow_params(conn, limit: int = 100):
-    return conn.execute(
-        """
-        SELECT
-            job_id,
-            mlflow_run_id,
-            config
-        FROM jobs
-        WHERE mlflow_run_id IS NOT NULL
-          AND mlflow_params_synced_at IS NULL
-        ORDER BY created_at, job_id
-        LIMIT %s
-        """,
-        (limit,),
-    ).fetchall()
-
-
-def mark_job_mlflow_params_synced(conn, job_id: int):
-    conn.execute(
-        """
-        UPDATE jobs
-        SET mlflow_params_synced_at = NOW()
-        WHERE job_id = %s
-          AND mlflow_params_synced_at IS NULL
-        """,
-        (job_id,),
-    )
