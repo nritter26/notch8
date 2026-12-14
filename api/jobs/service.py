@@ -1,7 +1,7 @@
 from api.jobs import repository
 
 # Must match the configs accepted in app.jobs.schemas.JobConfig
-SUPPORTED_TYPES = {"fake", "gpu_demo", "mnist_mlp"}
+SUPPORTED_TYPES = {"fake"}
 
 
 def submit_job(

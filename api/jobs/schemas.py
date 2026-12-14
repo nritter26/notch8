@@ -23,28 +23,8 @@ class FakeConfig(BaseModel):
     delay_s: float = Field(default=0.1, ge=0, le=5)
 
 
-class GpuDemoConfig(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    type: Literal["gpu_demo"]
-    epochs: int = Field(default=6, ge=1, le=50)
-    batch_size: int = Field(default=256, ge=1, le=512)
-    steps_per_epoch: int = Field(default=500, ge=1, le=5000)
-
-
-class MnistMlpConfig(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    type: Literal["mnist_mlp"]
-    epochs: int = Field(default=5, ge=1, le=50)
-    batch_size: int = Field(default=64, ge=1, le=512)
-    learning_rate: float = Field(default=1e-3, gt=0, le=1.0)
-    hidden_size: int = Field(default=128, ge=1, le=3072)
-    seed: int = Field(default=42, ge=0, le=4294967295)
-
-
 JobConfig = Annotated[
-    FakeConfig | GpuDemoConfig | MnistMlpConfig,
+    FakeConfig,
     Field(discriminator="type"),
 ]
 
