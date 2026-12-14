@@ -4,7 +4,7 @@ set -euo pipefail
 # Project root = directory this script lives in
 PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 ENV_FILE="$PROJECT_DIR/.env"
-MIGRATIONS_DIR="$PROJECT_DIR/app/migrations"
+MIGRATIONS_DIR="$PROJECT_DIR/api/migrations"
 
 # Load environment variables
 [ -f "$ENV_FILE" ] || { echo "Error: $ENV_FILE not found" >&2; exit 1; }

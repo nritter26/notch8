@@ -42,7 +42,7 @@ services:
       - no-new-privileges:true
 
   api:
-    image: ${SCRIBBLE_IMAGE:?Set SCRIBBLE_IMAGE in Portainer}
+    image: ${NOTCH8_IMAGE:?Set NOTCH8_IMAGE in Portainer}
     restart: unless-stopped
     depends_on:
       postgres:
@@ -71,6 +71,6 @@ services:
       - no-new-privileges:true
 
 networks:
-  scribble:
+  notch8:
     name: notch8
     driver: bridge

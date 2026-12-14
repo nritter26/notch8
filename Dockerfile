@@ -35,16 +35,17 @@ RUN uv sync --locked --no-dev --no-install-project
 # Copy application
 COPY api/ ./api/
 COPY worker/ ./worker/
+COPY migrations/ ./migrations/
 
 # Copy Goose
 COPY --from=goose-builder /go/bin/goose /usr/local/bin/goose
 
 # Non-root application user
-RUN groupadd --gid 10001 scribble \
-    && useradd --uid 10001 --gid scribble --create-home scribble \
-    && chown -R scribble:scribble /app /opt/venv
+RUN groupadd --gid 10001 notch8 \
+    && useradd --uid 10001 --gid notch8 --create-home notch8 \
+    && chown -R notch8:notch8 /app /opt/venv
 
-USER scribble
+USER notch8
 
 EXPOSE 8000
 
