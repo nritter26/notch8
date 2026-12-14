@@ -74,7 +74,6 @@ class JobResponse(BaseModel):
     job_status: JobStatus
     config: dict
     error: str | None = None
-    mlflow_run_id: str | None = None
     created_at: datetime
     started_at: datetime | None = None
     updated_at: datetime | None = None

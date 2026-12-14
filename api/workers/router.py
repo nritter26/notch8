@@ -15,7 +15,6 @@ from fastapi import (
 )
 
 from app.database import get_conn
-from app.integrations.mlflow import MLflowClient
 from app.jobs import repository as jobs_repo
 from app.jobs.schemas import JobResponse
 from app.storage import get_s3_storage
