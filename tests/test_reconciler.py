@@ -1,8 +1,8 @@
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
-from app.kubernetes.reconciler import get_job_state
-from app.kubernetes import reconciler
+from api.kubernetes.reconciler import get_job_state
+from api.kubernetes import reconciler
 
 
 def make_job(active=0, conditions=None):

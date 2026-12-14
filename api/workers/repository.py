@@ -1,5 +1,5 @@
 from psycopg.types.json import Jsonb
-from app.jobs import repository as jobs_repo
+from api.jobs import repository as jobs_repo
 
 
 def touch_worker(
@@ -543,59 +543,6 @@ def upsert_worker(
     ).fetchone()
 
 
-def insert_job_dataset(conn, job_id: int, dataset: dict):
-    row = conn.execute(
-        """
-        INSERT INTO job_datasets (
-            job_id,
-            name,
-            digest,
-            source_type,
-            source,
-            dataset_schema,
-            dataset_profile,
-            context,
-            files
-        )
-        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
-        ON CONFLICT (job_id, name, digest, context)
-        DO NOTHING
-        RETURNING dataset_id
-        """,
-        (
-            job_id,
-            dataset["name"],
-            dataset["digest"],
-            dataset["source_type"],
-            dataset["source"],
-            dataset.get("schema"),
-            dataset.get("profile"),
-            dataset["context"],
-            Jsonb(dataset["files"]),
-        ),
-    ).fetchone()
-
-    if row is not None:
-        return row
-
-    return conn.execute(
-        """
-        SELECT dataset_id
-        FROM job_datasets
-        WHERE job_id = %s
-          AND name = %s
-          AND digest = %s
-          AND context = %s
-        """,
-        (
-            job_id,
-            dataset["name"],
-            dataset["digest"],
-            dataset["context"],
-        ),
-    ).fetchone()
-
-
 def create_job_artifact(
     conn,
     *,
@@ -637,7 +584,6 @@ def create_job_artifact(
             sha256 = EXCLUDED.sha256,
             upload_status = 'PENDING',
             uploaded_at = NULL,
-            mlflow_synced_at = NULL
         RETURNING *
         """,
         (

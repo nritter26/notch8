@@ -3,7 +3,7 @@ from unittest.mock import MagicMock
 import pytest
 from kubernetes.client.rest import ApiException
 
-from app.kubernetes import jobs
+from api.kubernetes import jobs
 
 
 CONFIG = {

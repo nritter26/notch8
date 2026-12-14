@@ -14,15 +14,14 @@ from fastapi import (
     status,
 )
 
-from app.database import get_conn
-from app.jobs import repository as jobs_repo
-from app.jobs.schemas import JobResponse
-from app.storage import get_s3_storage
-from app.storage.s3 import S3ConfigurationError
-from app.workers import repository as workers_repo
-from app.workers.schemas import (
+from api.database import get_conn
+from api.jobs import repository as jobs_repo
+from api.jobs.schemas import JobResponse
+from api.storage import get_s3_storage
+from api.storage.s3 import S3ConfigurationError
+from api.workers import repository as workers_repo
+from api.workers.schemas import (
     ArtifactUploadRequest,
-    DatasetReport,
     JobFailure,
     MetricBatch,
     WorkerCapacityResponse,
@@ -241,7 +240,7 @@ def fail(
 
 
 # ---------------------------------------------------------------------------
-# Metrics and datasets
+# Metrics
 # ---------------------------------------------------------------------------
 
 @router.post(

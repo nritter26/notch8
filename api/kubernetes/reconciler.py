@@ -4,9 +4,9 @@ from datetime import datetime, timezone
 
 from kubernetes.client.rest import ApiException
 
-from app.jobs import repository
-from app.kubernetes.client import get_batch_api
-from app.kubernetes.jobs import (
+from api.jobs import repository
+from api.kubernetes.client import get_batch_api
+from api.kubernetes.jobs import (
     NAMESPACE,
     KubernetesSubmissionUnknown,
     create_gpu_job,

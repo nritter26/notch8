@@ -1,4 +1,4 @@
-from app.storage.s3 import (
+from api.storage.s3 import (
     S3ConfigurationError,
     S3Settings,
     S3Storage,

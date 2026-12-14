@@ -1,7 +1,7 @@
 import logging
 
-from app.kubernetes.dispatcher import dispatch_once
-from app.kubernetes.reconciler import reconcile_once
+from api.kubernetes.dispatcher import dispatch_once
+from api.kubernetes.reconciler import reconcile_once
 
 logger = logging.getLogger(__name__)
 

@@ -1,5 +1,5 @@
-from app.jobs.repository import create_job
-from app.workers.repository import (
+from api.jobs.repository import create_job
+from api.workers.repository import (
     claim_job_for_worker,
     upsert_worker,
 )

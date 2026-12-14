@@ -1,7 +1,7 @@
 import logging
 
-from app.jobs import repository
-from app.kubernetes.jobs import (
+from api.jobs import repository
+from api.kubernetes.jobs import (
     KubernetesSubmissionUnknown,
     create_gpu_job,
 )

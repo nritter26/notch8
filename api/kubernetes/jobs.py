@@ -5,7 +5,7 @@ from kubernetes import client
 from kubernetes.client.rest import ApiException
 from pydantic import BaseModel, Field
 
-from app.kubernetes.client import get_batch_api
+from api.kubernetes.client import get_batch_api
 
 
 TRAINER_IMAGE = os.getenv(

@@ -8,7 +8,7 @@ from psycopg import sql
 from psycopg.types.json import Jsonb
 from psycopg.rows import dict_row
 
-from app.workers.repository import get_worker_capacity, upsert_worker
+from api.workers.repository import get_worker_capacity, upsert_worker
 
 
 load_dotenv()

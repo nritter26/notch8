@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel
 
-from app.database import get_conn
-from app.jobs import repository, service
-from app.jobs.schemas import JobCreate, JobResponse, JobStatus, MetricResponse
+from api.database import get_conn
+from api.jobs import repository, service
+from api.jobs.schemas import JobCreate, JobResponse, JobStatus, MetricResponse
 
 
 class ErrorMessage(BaseModel):

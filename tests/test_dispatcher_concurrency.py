@@ -15,8 +15,8 @@ import pytest
 from psycopg import sql
 from psycopg.rows import dict_row
 
-from app.jobs import repository
-from app.kubernetes import dispatcher
+from api.jobs import repository
+from api.kubernetes import dispatcher
 
 
 @pytest.fixture

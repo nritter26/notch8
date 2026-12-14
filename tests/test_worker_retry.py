@@ -1,6 +1,6 @@
 from unittest.mock import MagicMock
 
-from app.jobs import repository as jobs_repo
+from api.jobs import repository as jobs_repo
 
 
 def make_connection(returned_row):

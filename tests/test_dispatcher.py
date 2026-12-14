@@ -1,7 +1,7 @@
 from unittest.mock import MagicMock
 
-from app.kubernetes import dispatcher
-from app.kubernetes.jobs import KubernetesSubmissionUnknown
+from api.kubernetes import dispatcher
+from api.kubernetes.jobs import KubernetesSubmissionUnknown
 
 
 def test_unknown_submission_does_not_requeue(monkeypatch):

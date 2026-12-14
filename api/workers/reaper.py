@@ -1,7 +1,7 @@
 import logging
 from threading import Event
 
-from app.workers import repository
+from api.workers import repository
 
 logger = logging.getLogger(__name__)
 

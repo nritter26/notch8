@@ -2,7 +2,7 @@ import hashlib
 from io import BytesIO
 from unittest.mock import MagicMock
 
-from app.storage.s3 import S3Settings, S3Storage
+from api.storage.s3 import S3Settings, S3Storage
 
 
 def make_storage() -> S3Storage:

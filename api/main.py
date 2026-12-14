@@ -8,11 +8,11 @@ from fastapi import FastAPI
 
 load_dotenv()
 
-from app.database import pool
-from app.jobs.router import router as jobs_router
-from app.kubernetes.controller import run_job_controller_loop
-from app.workers.reaper import run_reaper_loop
-from app.workers.router import router as workers_router
+from api.database import pool
+from api.jobs.router import router as jobs_router
+from api.kubernetes.controller import run_job_controller_loop
+from api.workers.reaper import run_reaper_loop
+from api.workers.router import router as workers_router
 
 
 @asynccontextmanager

@@ -1,6 +1,6 @@
 import hashlib
 
-from app.jobs import repository as jobs_repo
+from api.jobs import repository as jobs_repo
 
 import os
 from datetime import datetime, timedelta, timezone
@@ -16,10 +16,10 @@ os.environ.setdefault(
     "postgresql://test:test@localhost:5432/test",
 )
 
-from app.database import get_conn
-from app.workers import repository as workers_repo
-from app.workers.router import router
-from app.workers.schemas import WorkerRegister
+from api.database import get_conn
+from api.workers import repository as workers_repo
+from api.workers.router import router
+from api.workers.schemas import WorkerRegister
 
 
 WORKER_TOKEN = "test-worker-token"
@@ -441,7 +441,7 @@ def test_complete_artifact_upload_verifies_actual_content(
         lambda *args: uploaded,
     )
     monkeypatch.setattr(
-        "app.workers.router.get_s3_storage",
+        "api.workers.router.get_s3_storage",
         lambda: FakeStorage(),
     )
 
@@ -522,7 +522,7 @@ def test_complete_artifact_upload_rejects_checksum_mismatch(
     )
 
     monkeypatch.setattr(
-        "app.workers.router.get_s3_storage",
+        "api.workers.router.get_s3_storage",
         lambda: FakeStorage(),
     )
 
