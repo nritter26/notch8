@@ -33,7 +33,7 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project
 
 # Copy application
-COPY app/ ./app/
+COPY api/ ./api/
 COPY worker/ ./worker/
 
 # Copy Goose
@@ -48,4 +48,4 @@ USER scribble
 
 EXPOSE 8000
 
-CMD ["/opt/venv/bin/uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["/opt/venv/bin/uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]

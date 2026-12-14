@@ -1379,7 +1379,7 @@ This is a long-term engineering project focused on understanding and building th
 
 ---
 
-**Scribbles Cloud**
+**Notch8 Cloud**
 
 *One platform. Different machines. Shared compute.*
 
