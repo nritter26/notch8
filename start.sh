@@ -12,6 +12,6 @@ cleanup() {
 
 trap cleanup EXIT INT TERM
 
-.venv/bin/uvicorn api.main:app --reload --env-file .env &
+.venv/bin/uvicorn api.main:api --reload --env-file .env &
 UVICORN_PID=$!
 wait "$UVICORN_PID"

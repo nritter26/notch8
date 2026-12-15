@@ -17,7 +17,7 @@ ENV PYTHONUNBUFFERED=1 \
     UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy
 
-WORKDIR /app
+WORKDIR /api
 
 # Install CA certificates for HTTPS connections
 RUN apt-get update \
@@ -35,7 +35,6 @@ RUN uv sync --locked --no-dev --no-install-project
 # Copy application
 COPY api/ ./api/
 COPY worker/ ./worker/
-COPY migrations/ ./migrations/
 
 # Copy Goose
 COPY --from=goose-builder /go/bin/goose /usr/local/bin/goose
@@ -43,10 +42,10 @@ COPY --from=goose-builder /go/bin/goose /usr/local/bin/goose
 # Non-root application user
 RUN groupadd --gid 10001 notch8 \
     && useradd --uid 10001 --gid notch8 --create-home notch8 \
-    && chown -R notch8:notch8 /app /opt/venv
+    && chown -R notch8:notch8 /api /opt/venv
 
 USER notch8
 
 EXPOSE 8000
 
-CMD ["/opt/venv/bin/uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["/opt/venv/bin/uvicorn", "api.main:api", "--host", "0.0.0.0", "--port", "8000"]
