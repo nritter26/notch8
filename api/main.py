@@ -41,7 +41,7 @@ async def lifespan(app: FastAPI):
         pool.close()
 
 
-app = FastAPI(lifespan=lifespan)
+api = FastAPI(lifespan=lifespan)
 
-app.include_router(jobs_router)
-app.include_router(workers_router)
+api.include_router(jobs_router)
+api.include_router(workers_router)
